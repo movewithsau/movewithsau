@@ -13558,9 +13558,12 @@ function openEditEx(ex) {
   if((ex.order_index??0)>0){
     circSec.style.display='block';
     const linked=!!ex.superset_group;
-    document.getElementById('edit-ex-link').checked=linked;
+    // default* guarda cómo abrió el modal: saveEditedExercise solo toca el circuito si esto cambia
+    const linkEl=document.getElementById('edit-ex-link');
+    linkEl.checked=linked; linkEl.defaultChecked=linked;
     document.getElementById('edit-ex-link-rounds').style.display=linked?'flex':'none';
-    document.getElementById('edit-ex-circuit-rounds').value=ex.circuit_rounds||'';
+    const roundsEl=document.getElementById('edit-ex-circuit-rounds');
+    roundsEl.value=ex.circuit_rounds||''; roundsEl.defaultValue=ex.circuit_rounds||'';
   } else {
     circSec.style.display='none';
   }
@@ -13578,27 +13581,55 @@ async function saveEditedExercise() {
   const orderIndex=parseInt(document.getElementById('edit-ex-order-index').value)||0;
   const muscle_sel=document.getElementById('edit-ex-muscle').value;
   const muscle=muscle_sel==='custom'?document.getElementById('edit-custom-muscle').value:muscle_sel;
-  let superset_group=null, circuit_rounds=null;
   let sets_val=parseInt(document.getElementById('edit-ex-sets').value)||3;
+  // El circuito solo cambia si en este modal se tocó la casilla o las rondas.
+  const circuit={};     // columnas de circuito de ESTE ejercicio que cambian (vacío = no se tocan)
+  let others=null;      // otros ejercicios que cambian por eso: { ids, fields }
   const circSec=document.getElementById('edit-ex-circuit-section');
   if(circSec.style.display!=='none'&&orderIndex>0&&planDayId){
-    const linked=document.getElementById('edit-ex-link').checked;
-    if(linked){
-      const {data:prevEx}=await sb.from('exercises').select('id,superset_group,circuit_rounds').eq('plan_day_id',planDayId).eq('order_index',orderIndex-1).maybeSingle();
-      if(prevEx){
-        if(prevEx.superset_group){
-          superset_group=prevEx.superset_group;
-          circuit_rounds=prevEx.circuit_rounds;
-        } else {
-          const {data:allExs}=await sb.from('exercises').select('superset_group').eq('plan_day_id',planDayId);
-          const used=new Set(allExs?.map(e=>e.superset_group).filter(Boolean)||[]);
-          const nextLetter='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').find(l=>!used.has(l))||'A';
-          superset_group=nextLetter;
-          circuit_rounds=parseInt(document.getElementById('edit-ex-circuit-rounds').value)||3;
-          await sb.from('exercises').update({superset_group:nextLetter,circuit_rounds,sets:1}).eq('id',prevEx.id);
+    const linkEl=document.getElementById('edit-ex-link');
+    const roundsEl=document.getElementById('edit-ex-circuit-rounds');
+    const linked=linkEl.checked;
+    const linkChanged=linked!==linkEl.defaultChecked;
+    const roundsChanged=linked&&roundsEl.value!==roundsEl.defaultValue;
+    const typedRounds=parseInt(roundsEl.value);
+    const stop=msg=>showToast(msg+' No se guardó nada.','error',4000);
+    if(roundsChanged&&!(typedRounds>=1)) return stop('Poné cuántas rondas tiene el circuito.');
+    // Los demás ejercicios del circuito (para que todos queden con las mismas rondas)
+    const circuitMates=async group=>{
+      const {data,error}=await sb.from('exercises').select('id').eq('plan_day_id',planDayId).eq('superset_group',group);
+      return error?null:(data||[]).map(e=>e.id).filter(x=>String(x)!==String(id));
+    };
+    if(linkChanged&&!linked){
+      circuit.superset_group=null; circuit.circuit_rounds=null;
+    } else if(linkChanged){
+      const {data:prevEx,error:prevErr}=await sb.from('exercises').select('id,superset_group,circuit_rounds').eq('plan_day_id',planDayId).eq('order_index',orderIndex-1).maybeSingle();
+      if(prevErr||!prevEx) return stop('No encontré el ejercicio anterior para vincular.');
+      if(prevEx.superset_group){
+        circuit.superset_group=prevEx.superset_group;
+        circuit.circuit_rounds=roundsChanged?typedRounds:prevEx.circuit_rounds;
+        if(roundsChanged){
+          const ids=await circuitMates(prevEx.superset_group);
+          if(!ids) return stop('No se pudo leer el circuito.');
+          others={ids,fields:{circuit_rounds:typedRounds}};
         }
-        sets_val=1;
+      } else {
+        const {data:allExs,error:allErr}=await sb.from('exercises').select('superset_group').eq('plan_day_id',planDayId);
+        if(allErr) return stop('No se pudo leer el día.');
+        const used=new Set(allExs?.map(e=>e.superset_group).filter(Boolean)||[]);
+        const nextLetter='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').find(l=>!used.has(l))||'A';
+        circuit.superset_group=nextLetter;
+        circuit.circuit_rounds=parseInt(roundsEl.value)||3;
+        others={ids:[prevEx.id],fields:{superset_group:nextLetter,circuit_rounds:circuit.circuit_rounds,sets:1}};
       }
+      sets_val=1;
+    } else if(roundsChanged){
+      const {data:cur,error:curErr}=await sb.from('exercises').select('superset_group').eq('id',id).maybeSingle();
+      if(curErr||!cur?.superset_group) return stop('El circuito cambió: volvé a abrir el ejercicio.');
+      const ids=await circuitMates(cur.superset_group);
+      if(!ids) return stop('No se pudo leer el circuito.');
+      circuit.circuit_rounds=typedRounds;
+      others={ids,fields:{circuit_rounds:typedRounds}};
     }
   }
   const {error}=await sb.from('exercises').update({
@@ -13610,11 +13641,16 @@ async function saveEditedExercise() {
     video_url:document.getElementById('edit-ex-video').value||null,
     notes:document.getElementById('edit-ex-notes').value||null,
     muscle_group:muscle||null,
-    superset_group,circuit_rounds
+    ...circuit
   }).eq('id',id);
   if(error){showToast(error.message, 'error');return;}
+  let circuitError=null;
+  if(others&&others.ids.length){
+    ({error:circuitError}=await sb.from('exercises').update(others.fields).in('id',others.ids));
+  }
   closeModal('modal-edit-ex');
-  showToast('Ejercicio actualizado', 'success');
+  if(circuitError) showToast('Se guardó este ejercicio, pero no el resto del circuito: '+circuitError.message,'error',5000);
+  else showToast('Ejercicio actualizado', 'success');
   loadCoachClientDetail(currentClient.id);
 }
 
