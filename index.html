@@ -841,6 +841,60 @@ body.lift-mode #strongflow-btn { display:none !important; }
 .bk-tag-cur { background:#FCEBDD; color:#A8420F; }
 .bk-tag-hid { background:#F1EEE8; color:#5A544C; text-decoration:line-through; }
 .bk-empty { font-size:14px; color:var(--gray5); padding:14px 4px; }
+/* ===== Notas del coach en varios días ===== */
+.nm-entry { width:100%; min-height:48px; margin:0 0 12px; border-radius:12px; border:2px dashed #B04715; background:#FCEEE4; color:#8F380F; font:700 14px 'DM Sans',sans-serif; cursor:pointer; }
+.nm-overlay { position:fixed; inset:0; z-index:900; background:rgba(0,0,0,0.45); display:flex; justify-content:center; }
+.nm-sheet { width:100%; max-width:480px; height:100%; display:flex; flex-direction:column; background:#FBF9F6; color:#1F1B16; }
+.nm-head { flex:none; padding:calc(14px + env(safe-area-inset-top)) 20px 10px; }
+.nm-step { display:flex; align-items:center; justify-content:space-between; min-height:28px; font-size:11px; font-weight:700; letter-spacing:0.1em; color:#665F57; text-transform:uppercase; }
+.nm-head-row { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+.nm-head h2 { margin:0; font-family:'Playfair Display',serif; font-size:24px; line-height:1.2; }
+.nm-sub { font-size:13px; color:#665F57; margin-top:4px; overflow-wrap:anywhere; }
+.nm-x { width:44px; height:44px; flex:none; border:0; background:none; color:#665F57; display:flex; align-items:center; justify-content:center; cursor:pointer; }
+.nm-body { flex:1; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch; padding:4px 20px 16px; display:flex; flex-direction:column; gap:8px; }
+.nm-body > * { flex:none; }
+.nm-foot { flex:none; padding:10px 20px calc(14px + env(safe-area-inset-bottom)); display:flex; flex-direction:column; gap:8px; border-top:1px solid #E7E2DB; }
+.nm-btn { min-height:52px; width:100%; border-radius:12px; border:2px solid #B04715; background:#B04715; color:#fff; font:700 15px 'DM Sans',sans-serif; cursor:pointer; }
+.nm-btn.is-ghost { background:#fff; color:#B04715; }
+.nm-btn:disabled { opacity:0.45; cursor:default; }
+.nm-opt { display:flex; align-items:center; gap:12px; width:100%; min-height:48px; padding:8px 12px; text-align:left; font:inherit; color:#1F1B16; background:#fff; border:1.5px solid #E7E2DB; border-radius:12px; cursor:pointer; }
+.nm-opt[aria-pressed="true"] { border-color:#B04715; }
+.nm-opt:disabled { cursor:default; background:#F1EEE9; }
+.nm-box { width:22px; height:22px; flex:none; border-radius:6px; box-sizing:border-box; display:flex; align-items:center; justify-content:center; border:2px solid #8C857C; background:#fff; color:transparent; }
+.nm-opt[aria-pressed="true"] .nm-box { border-color:#B04715; background:#B04715; color:#fff; }
+.nm-opt:disabled .nm-box { border-color:#C9C2B8; background:#E7E2DB; }
+.nm-opt-main { flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; }
+.nm-opt-title { font-size:14px; font-weight:700; overflow-wrap:anywhere; }
+.nm-opt-sub { font-size:12px; color:#665F57; }
+.nm-tags { display:flex; flex-direction:column; align-items:flex-end; gap:4px; }
+.nm-tag { font-size:11px; font-weight:700; padding:4px 8px; border-radius:20px; background:#FCEEE4; color:#8F380F; white-space:nowrap; }
+.nm-chips { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+.nm-chip { min-height:48px; border-radius:24px; border:1.5px solid #E7E2DB; background:#fff; color:#1F1B16; font:700 13px 'DM Sans',sans-serif; display:flex; flex-direction:column; align-items:center; justify-content:center; cursor:pointer; }
+.nm-chip small { font-size:10px; font-weight:500; }
+.nm-chip.is-past { background:#F1EEE9; color:#665F57; }
+.nm-chip.is-dl { border-style:dashed; }
+.nm-chip[aria-pressed="true"] { border-color:#B04715; background:#B04715; color:#fff; }
+.nm-hint { margin:0; font-size:13px; color:#665F57; line-height:1.45; }
+.nm-lbl { font-size:11px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#665F57; }
+.nm-text { width:100%; box-sizing:border-box; padding:12px; border:2px solid #B04715; border-radius:12px; font:16px/1.45 'DM Sans',sans-serif; color:#1F1B16; background:#fff; resize:vertical; }
+.nm-week { margin-top:6px; font-size:11px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#665F57; }
+.nm-item { display:flex; flex-direction:column; gap:4px; }
+.nm-link { align-self:flex-start; min-height:32px; padding:0 2px; border:0; background:none; color:#8F380F; font:700 12px 'DM Sans',sans-serif; text-decoration:underline; cursor:pointer; text-transform:none; letter-spacing:0; }
+.nm-current { padding:10px 12px; border-radius:10px; background:#F1EEE9; font-size:13px; line-height:1.5; white-space:pre-wrap; overflow-wrap:anywhere; }
+.nm-card { display:flex; flex-direction:column; gap:10px; padding:16px; background:#fff; border:1.5px solid #E7E2DB; border-radius:14px; font-size:14px; white-space:pre-wrap; overflow-wrap:anywhere; }
+.nm-card.is-warn { border-color:#B04715; background:#FCEEE4; }
+.nm-undo { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:6px 6px 6px 16px; border-radius:12px; background:#1F1B16; color:#fff; font-size:14px; }
+.nm-undo button { min-height:44px; padding:0 14px; border:0; background:none; color:#FFB48A; font:700 14px 'DM Sans',sans-serif; cursor:pointer; }
+.nm-quote { font-size:13px; line-height:1.45; white-space:pre-wrap; overflow-wrap:anywhere; max-height:76px; overflow:hidden; }
+.cue-list:empty { display:none; }
+.cue-list { display:flex; flex-direction:column; gap:8px; margin-bottom:12px; }
+.nm-body .cue-list { margin-bottom:0; }
+.cue { display:flex; gap:4px; align-items:stretch; background:#fff; border:1.5px solid #E7E2DB; border-radius:12px; }
+.cue-use { flex:1; min-width:0; text-align:left; border:0; background:none; font:inherit; color:#1F1B16; padding:10px 12px; display:flex; flex-direction:column; gap:4px; cursor:pointer; }
+.cue-text { font-size:14px; line-height:1.4; white-space:pre-wrap; overflow-wrap:anywhere; }
+.cue-meta { font-size:12px; color:#665F57; }
+.cue-del { width:44px; flex:none; border:0; background:none; color:#665F57; display:flex; align-items:center; justify-content:center; cursor:pointer; }
+.cue-gone { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:4px 6px 4px 14px; border-radius:12px; background:#F1EEE9; font-size:13px; color:#665F57; }
 .bk-bar { position:sticky; bottom:0; z-index:20; background:var(--white); border:1px solid var(--gray2); border-radius:16px; padding:10px 12px; display:flex; align-items:center; gap:12px; box-shadow:0 -4px 16px rgba(26,23,20,0.08); margin-top:6px; }
 .bk-card { background:var(--white); border-radius:20px; padding:14px 18px; display:flex; flex-direction:column; gap:12px; }
 .bk-out { font-size:17px; font-weight:700; color:var(--gray5); text-decoration:line-through; text-decoration-thickness:1.5px; }
@@ -2397,7 +2451,7 @@ span.tr-next-name { cursor:default; }
   </div>
   <div class="scroll-body" style="padding-top:14px;">
     <div class="specs-grid" id="detail-specs"></div>
-    <div class="notes-box" id="detail-notes-box" style="display:none;"><div class="notes-label">Notas del coach</div><div class="notes-text" id="detail-notes" style="font-size:13px;line-height:1.55;color:var(--black);"></div></div>
+    <div class="notes-box" id="detail-notes-box" style="display:none;"><div class="notes-label">Notas del coach</div><div class="notes-text" id="detail-notes" style="font-size:13px;line-height:1.55;color:var(--black);white-space:pre-wrap;overflow-wrap:anywhere;"></div></div>
     <a class="video-link" id="detail-video" href="#" target="_blank" style="display:none;">▶ Ver video del ejercicio</a>
     <div class="log-section">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
@@ -3163,7 +3217,7 @@ press plano mancuerna 3 sets, 8-10 reps"></textarea>
       <div id="ex-info-specs" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px;"></div>
       <div id="ex-info-notes" style="display:none;background:var(--gray1);border-radius:var(--radius-sm);padding:12px;margin-bottom:10px;">
         <div style="font-size:10px;font-weight:700;letter-spacing:0.1em;color:var(--gray4);text-transform:uppercase;margin-bottom:6px;">Notas del coach</div>
-        <div id="ex-info-notes-text" style="font-size:13px;line-height:1.55;color:var(--black);"></div>
+        <div id="ex-info-notes-text" style="font-size:13px;line-height:1.55;color:var(--black);white-space:pre-wrap;overflow-wrap:anywhere;"></div>
       </div>
       <a id="ex-info-video" href="#" target="_blank" style="display:none;align-items:center;gap:10px;background:var(--orange-light);border:1.5px solid var(--orange-mid);border-radius:var(--radius-sm);padding:12px 14px;text-decoration:none;color:var(--orange);font-weight:600;font-size:14px;">▶ Ver video del ejercicio</a>
     </div>
@@ -3320,7 +3374,7 @@ press plano mancuerna 3 sets, 8-10 reps"></textarea>
     <span class="modal-close" onclick="closeModal('modal-edit-ex')">×</span>
     <div class="modal-title">Editar ejercicio</div>
     <input type="hidden" id="edit-ex-id">
-    <div class="form-group"><label class="form-label">Nombre</label><input class="form-input" id="edit-ex-name"></div>
+    <div class="form-group"><label class="form-label">Nombre</label><input class="form-input" id="edit-ex-name" onchange="cueMount('edit-ex-cues', exxKey(this.value), 'edit-ex-notes')"></div>
     <div class="builder-row">
       <div style="flex:1;"><label class="form-label">Series</label><input class="builder-input" type="number" id="edit-ex-sets" style="width:100%"></div>
       <div style="flex:1;"><label class="form-label">Reps</label><input class="builder-input" id="edit-ex-reps" style="width:100%"></div>
@@ -3346,6 +3400,8 @@ press plano mancuerna 3 sets, 8-10 reps"></textarea>
     <div class="form-group" id="edit-custom-muscle-group" style="display:none;"><input class="form-input" id="edit-custom-muscle" placeholder="Escribe el grupo muscular"></div>
     <div class="form-group"><label class="form-label">URL video</label><input class="form-input" id="edit-ex-video" placeholder="https://..."></div>
     <div class="form-group"><label class="form-label">Notas del coach</label><textarea class="form-textarea" id="edit-ex-notes" rows="3" placeholder="Instrucciones, cues, etc."></textarea></div>
+    <button type="button" class="nm-entry" onclick="nmStartFromEditor()">+ Agregar nota a varios días</button>
+    <div id="edit-ex-cues" class="cue-list"></div>
     <input type="hidden" id="edit-ex-plan-day-id">
     <input type="hidden" id="edit-ex-order-index">
     <div class="form-group" id="edit-ex-circuit-section" style="display:none;">
@@ -12598,10 +12654,12 @@ function bulkInit(clientId) {
         <button type="button" class="bk-clear" id="bk-clear" aria-label="Borrar búsqueda" onclick="bulkClear()" ${bulk.q ? '' : 'hidden'}>${icon('x', 18)}</button>
       </div>
       <span class="bk-help">Busca por nombre, tipo o grupo muscular en todas las semanas y días, incluidos los circuitos.</span>
+      <div id="nm-last"></div>
       <div id="bk-last"></div>
       <div id="bk-results" aria-live="polite"></div>
     </div>`;
   bulkLoadLastEdit();
+  nmLoadLast();
   if(bulk.q.length >= 2) bulkRenderResults();
 }
 
@@ -13558,13 +13616,30 @@ function openEditEx(ex) {
   if((ex.order_index??0)>0){
     circSec.style.display='block';
     const linked=!!ex.superset_group;
-    document.getElementById('edit-ex-link').checked=linked;
+    // default* guarda cómo abrió el modal: saveEditedExercise solo toca el circuito si esto cambia
+    const linkEl=document.getElementById('edit-ex-link');
+    linkEl.checked=linked; linkEl.defaultChecked=linked;
     document.getElementById('edit-ex-link-rounds').style.display=linked?'flex':'none';
-    document.getElementById('edit-ex-circuit-rounds').value=ex.circuit_rounds||'';
+    const roundsEl=document.getElementById('edit-ex-circuit-rounds');
+    roundsEl.value=ex.circuit_rounds||''; roundsEl.defaultValue=ex.circuit_rounds||'';
   } else {
     circSec.style.display='none';
   }
+  editExSnapshot=editExFormState();
+  editExNotesAtOpen=document.getElementById('edit-ex-notes').value;
   showModal('modal-edit-ex');
+  cueMount('edit-ex-cues', exxKey(ex.name), 'edit-ex-notes');
+}
+
+// Lo que se vería guardado: para saber si hay cambios sin guardar
+let editExSnapshot='';
+let editExNotesAtOpen=''; // para guardar en la memoria solo lo que se cambió
+function editExFormState() {
+  const v=id=>document.getElementById(id).value;
+  const link=document.getElementById('edit-ex-link').checked;
+  const circ=document.getElementById('edit-ex-circuit-section').style.display!=='none';
+  return JSON.stringify([...['edit-ex-name','edit-ex-sets','edit-ex-reps','edit-ex-rest','edit-ex-tag','edit-ex-muscle','edit-ex-video','edit-ex-notes'].map(v),
+    v('edit-ex-muscle')==='custom'?v('edit-custom-muscle'):'', circ&&link, circ&&link?v('edit-ex-circuit-rounds'):'']);
 }
 
 function toggleCustomMuscle(sel) {
@@ -13578,31 +13653,62 @@ async function saveEditedExercise() {
   const orderIndex=parseInt(document.getElementById('edit-ex-order-index').value)||0;
   const muscle_sel=document.getElementById('edit-ex-muscle').value;
   const muscle=muscle_sel==='custom'?document.getElementById('edit-custom-muscle').value:muscle_sel;
-  let superset_group=null, circuit_rounds=null;
   let sets_val=parseInt(document.getElementById('edit-ex-sets').value)||3;
+  // El circuito solo cambia si en este modal se tocó la casilla o las rondas.
+  const circuit={};     // columnas de circuito de ESTE ejercicio que cambian (vacío = no se tocan)
+  let others=null;      // otros ejercicios que cambian por eso: { ids, fields }
   const circSec=document.getElementById('edit-ex-circuit-section');
   if(circSec.style.display!=='none'&&orderIndex>0&&planDayId){
-    const linked=document.getElementById('edit-ex-link').checked;
-    if(linked){
-      const {data:prevEx}=await sb.from('exercises').select('id,superset_group,circuit_rounds').eq('plan_day_id',planDayId).eq('order_index',orderIndex-1).maybeSingle();
-      if(prevEx){
-        if(prevEx.superset_group){
-          superset_group=prevEx.superset_group;
-          circuit_rounds=prevEx.circuit_rounds;
-        } else {
-          const {data:allExs}=await sb.from('exercises').select('superset_group').eq('plan_day_id',planDayId);
-          const used=new Set(allExs?.map(e=>e.superset_group).filter(Boolean)||[]);
-          const nextLetter='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').find(l=>!used.has(l))||'A';
-          superset_group=nextLetter;
-          circuit_rounds=parseInt(document.getElementById('edit-ex-circuit-rounds').value)||3;
-          await sb.from('exercises').update({superset_group:nextLetter,circuit_rounds,sets:1}).eq('id',prevEx.id);
+    const linkEl=document.getElementById('edit-ex-link');
+    const roundsEl=document.getElementById('edit-ex-circuit-rounds');
+    const linked=linkEl.checked;
+    const linkChanged=linked!==linkEl.defaultChecked;
+    const roundsChanged=linked&&roundsEl.value!==roundsEl.defaultValue;
+    const typedRounds=parseInt(roundsEl.value);
+    const stop=msg=>showToast(msg+' No se guardó nada.','error',4000);
+    if(roundsChanged&&!(typedRounds>=1)) return stop('Poné cuántas rondas tiene el circuito.');
+    // Los demás ejercicios del circuito (para que todos queden con las mismas rondas)
+    const circuitMates=async group=>{
+      const {data,error}=await sb.from('exercises').select('id').eq('plan_day_id',planDayId).eq('superset_group',group);
+      return error?null:(data||[]).map(e=>e.id).filter(x=>String(x)!==String(id));
+    };
+    if(linkChanged&&!linked){
+      circuit.superset_group=null; circuit.circuit_rounds=null;
+    } else if(linkChanged){
+      const {data:prevEx,error:prevErr}=await sb.from('exercises').select('id,superset_group,circuit_rounds').eq('plan_day_id',planDayId).eq('order_index',orderIndex-1).maybeSingle();
+      if(prevErr||!prevEx) return stop('No encontré el ejercicio anterior para vincular.');
+      if(prevEx.superset_group){
+        circuit.superset_group=prevEx.superset_group;
+        circuit.circuit_rounds=roundsChanged?typedRounds:prevEx.circuit_rounds;
+        if(roundsChanged){
+          const ids=await circuitMates(prevEx.superset_group);
+          if(!ids) return stop('No se pudo leer el circuito.');
+          others={ids,fields:{circuit_rounds:typedRounds}};
         }
-        sets_val=1;
+      } else {
+        const {data:allExs,error:allErr}=await sb.from('exercises').select('superset_group').eq('plan_day_id',planDayId);
+        if(allErr) return stop('No se pudo leer el día.');
+        const used=new Set(allExs?.map(e=>e.superset_group).filter(Boolean)||[]);
+        const nextLetter='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').find(l=>!used.has(l))||'A';
+        circuit.superset_group=nextLetter;
+        circuit.circuit_rounds=parseInt(roundsEl.value)||3;
+        others={ids:[prevEx.id],fields:{superset_group:nextLetter,circuit_rounds:circuit.circuit_rounds,sets:1}};
       }
+      sets_val=1;
+    } else if(roundsChanged){
+      const {data:cur,error:curErr}=await sb.from('exercises').select('superset_group').eq('id',id).maybeSingle();
+      if(curErr||!cur?.superset_group) return stop('El circuito cambió: volvé a abrir el ejercicio.');
+      const ids=await circuitMates(cur.superset_group);
+      if(!ids) return stop('No se pudo leer el circuito.');
+      circuit.circuit_rounds=typedRounds;
+      others={ids,fields:{circuit_rounds:typedRounds}};
     }
   }
+  const exName=document.getElementById('edit-ex-name').value;
+  const cueText=cueFromEdit(editExNotesAtOpen, document.getElementById('edit-ex-notes').value);
+  const cueClient=currentClient.id;
   const {error}=await sb.from('exercises').update({
-    name:document.getElementById('edit-ex-name').value,
+    name:exName,
     sets:sets_val,
     reps_range:document.getElementById('edit-ex-reps').value,
     rest_seconds:parseInt(document.getElementById('edit-ex-rest').value)||60,
@@ -13610,13 +13716,558 @@ async function saveEditedExercise() {
     video_url:document.getElementById('edit-ex-video').value||null,
     notes:document.getElementById('edit-ex-notes').value||null,
     muscle_group:muscle||null,
-    superset_group,circuit_rounds
+    ...circuit
   }).eq('id',id);
   if(error){showToast(error.message, 'error');return;}
+  let circuitError=null;
+  if(others&&others.ids.length){
+    ({error:circuitError}=await sb.from('exercises').update(others.fields).in('id',others.ids));
+  }
+  // La nota ya quedó guardada: si falla la memoria de cues solo se avisa
+  const cueOk=cueText?await cueSave(exxKey(exName), cueText, cueClient):true;
   closeModal('modal-edit-ex');
-  showToast('Ejercicio actualizado', 'success');
+  if(circuitError) showToast('Se guardó este ejercicio, pero no el resto del circuito: '+circuitError.message,'error',5000);
+  else if(!cueOk) showToast('La nota se guardó, pero no quedó en la memoria de cues.','error',5000);
+  else showToast('Ejercicio actualizado', 'success');
   loadCoachClientDetail(currentClient.id);
+  return true;
 }
+
+// ===== NOTAS DEL COACH EN VARIOS DÍAS =====
+// Sobre el programa solo escribe exercises.notes, una fila por vez y por su id. Antes de escribir
+// guarda cada valor anterior y nuevo en program_note_edits (migration_coach_cues.sql).
+let nm = null;          // estado del asistente abierto
+let nmUndoBusy = false;
+
+const nmLines = t => String(t ?? '').replace(/\r\n?/g, '\n').split('\n').map(l => l.trim());
+// La nota nueva: sin líneas vacías al principio ni al final
+const nmCleanNote = t => String(t ?? '').replace(/\r\n?/g, '\n').trim();
+// ¿Ya está la misma nota como línea (o bloque de líneas) completa?
+function nmHasNote(current, note) {
+  const have = nmLines(current), want = nmLines(nmCleanNote(note));
+  for (let i = 0; i + want.length <= have.length; i++) if (want.every((l, j) => have[i + j] === l)) return true;
+  return false;
+}
+// Agrega abajo, en línea nueva. Lo que había queda tal cual.
+function nmAppend(before, note) {
+  const b = before == null ? '' : String(before);
+  if (!b.trim()) return note;
+  return b + (b.endsWith('\n') ? '' : '\n') + note;
+}
+function nmList(a) { return a.length > 1 ? a.slice(0, -1).join(', ') + ' y ' + a[a.length - 1] : (a[0] || ''); }
+const nmPlaces = n => `${n} ${n === 1 ? 'lugar' : 'lugares'}`;
+
+// Semana actual del cliente y cuáles ya pasaron. Automática: por fecha. Manual: la más alta con
+// registros del programa actual; sin registros, la primera visible.
+function nmWeekStatus(client, weeks, loggedWeeks, nowMs) {
+  const aw = getAutoWeekInfo(client, weeks, nowMs);
+  if (aw) {
+    if (aw.state === 'before') return { past: new Set(), current: null, text: 'El programa todavía no arranca: ninguna semana cuenta como pasada.' };
+    if (aw.state === 'finished') return { past: new Set(weeks), current: null, text: 'El programa ya terminó: todas las semanas son pasadas.' };
+    const pos = {};
+    aw.seq.forEach((_, i) => { const m = mapPositionToWeek(i + 1, [], aw.seq, client.deload_weeks); if (m && pos[m.week] == null) pos[m.week] = i + 1; });
+    const current = aw.mapped ? aw.mapped.week : aw.position;
+    return { past: new Set(weeks.filter(w => pos[w] != null ? pos[w] < aw.position : w < current)), current, text: `La semana actual es la ${current} (automática).` };
+  }
+  const hidden = client?.hidden_weeks || [];
+  const hasLogs = loggedWeeks.length > 0;
+  const current = hasLogs ? Math.max(...loggedWeeks) : (weeks.find(w => !hidden.includes(w)) ?? weeks[0] ?? null);
+  return { past: new Set(weeks.filter(w => w < current)), current,
+    text: `La semana actual es la ${current}: ${hasLogs ? 'es la más alta con registros.' : 'no hay registros, así que cuenta la primera visible.'}` };
+}
+
+// Todo el programa del cliente: las apariciones del ejercicio (misma clave exacta, sueltas o en circuito)
+async function nmLoadProgram(clientId, key) {
+  const days = await bulkFetchAll(() => sb.from('monthly_plans').select('id,week_number,day_of_week,day_order').eq('client_id', clientId).order('id'));
+  const dayById = new Map(days.map(d => [d.id, d]));
+  let exs = [];
+  for (const ids of bulkChunks([...dayById.keys()])) {
+    exs = exs.concat(await bulkFetchAll(() => sb.from('exercises')
+      .select('id,plan_day_id,name,sets,reps_range,superset_group,circuit_rounds,order_index,notes').in('plan_day_id', ids).order('id')));
+  }
+  const logs = await bulkFetchAll(() => sb.from('exercise_logs').select('exercise_id').eq('client_id', clientId).order('id'));
+  const logged = new Set(logs.map(l => l.exercise_id));
+  const weeks = sortPlanWeeks([...new Set(days.map(d => d.week_number))]);
+  const loggedWeeks = [...new Set(exs.filter(e => logged.has(e.id)).map(e => dayById.get(e.plan_day_id)?.week_number).filter(w => w != null))];
+  const rows = exs.filter(e => dayById.has(e.plan_day_id) && exxKey(e.name) === key).map(e => {
+    const d = dayById.get(e.plan_day_id);
+    return { ...e, week: d.week_number, dayName: d.day_of_week || 'Día', dayKey: exxKey(d.day_of_week), dayOrder: d.day_order ?? 99 };
+  }).sort((a, b) => a.week - b.week || a.dayOrder - b.dayOrder || (a.plan_day_id > b.plan_day_id ? 1 : a.plan_day_id < b.plan_day_id ? -1 : 0) || (a.order_index ?? 0) - (b.order_index ?? 0));
+  return { rows, weeks, loggedWeeks };
+}
+
+// Entrada desde "Editar ejercicio". Los cambios sin guardar no se pierden ni se guardan solos.
+async function nmStartFromEditor() {
+  const exId = document.getElementById('edit-ex-id').value;
+  if (!currentClient || currentUser?.role !== 'coach' || !exId || nm) return;
+  if (editExFormState() !== editExSnapshot) {
+    const v = await appDialog({ title: 'Tenés cambios sin guardar', text: 'Guardalos o descartalos antes de agregar la nota a varios días.', okLabel: 'Guardar y seguir', altLabel: 'Descartar y seguir', cancelLabel: 'Volver al editor' });
+    if (v === null) return;
+    if (v === true) { if (!(await saveEditedExercise())) return; }
+    else closeModal('modal-edit-ex');
+  } else closeModal('modal-edit-ex');
+  await nmOpen(exId);
+}
+
+async function nmOpen(exId) {
+  const client = currentClient;
+  const me = nm = { clientId: client.id, step: 'loading', busy: false, note: '', mode: 'one', pick: new Set(), sel: new Set(), override: new Map(), open: new Set() };
+  nmRender();
+  try {
+    const { data: ex, error } = await sb.from('exercises').select('id,plan_day_id,name').eq('id', exId).maybeSingle();
+    if (error) throw error;
+    const key = ex ? exxKey(ex.name) : '';
+    const prog = ex ? await nmLoadProgram(client.id, key) : null;
+    const entry = prog && prog.rows.find(r => String(r.id) === String(exId));
+    if (nm !== me) return;
+    if (!entry) { nmDismiss(); showToast('Ese ejercicio ya no está en el programa. Volvé a abrirlo.', 'error', 5000); return; }
+    Object.assign(me, prog, { key, name: entry.name, entry, status: nmWeekStatus(client, prog.weeks, prog.loggedWeeks) });
+  } catch (e) {
+    if (nm !== me) return;
+    nmDismiss(); showToast('No se pudo leer el programa. Revisá la conexión.', 'error', 5000); return;
+  }
+  const entryRows = me.rows.filter(r => r.week === me.entry.week);
+  me.hasDays = new Set(entryRows.map(r => r.dayKey)).size > 1;
+  entryRows.filter(r => !me.hasDays || r.dayKey === me.entry.dayKey).forEach(r => me.sel.add(r.id));
+  me.pick.add(me.entry.week);
+  me.step = me.hasDays ? 'days' : 'weeks';
+  nmRender();
+}
+
+// "Esta y todas las siguientes": desde la semana donde se abrió el editor, nunca antes de la actual
+function nmNextWeeks() { return nm.weeks.filter(w => w >= nm.entry.week && !nm.status.past.has(w)); }
+function nmChosenWeeks() {
+  if (nm.mode === 'one') return [nm.entry.week];
+  if (nm.mode === 'next') return nmNextWeeks();
+  return nm.weeks.filter(w => nm.pick.has(w));
+}
+// Marcadas por defecto: las de los días elegidos. En la semana de entrada, exactamente lo marcado;
+// en las otras, no se marca un tipo (suelto o circuito) que ese día se dejó sin marcar.
+function nmDefaultOn(r) {
+  if (r.week === nm.entry.week) return nm.sel.has(r.id);
+  if (!nm.rows.some(x => nm.sel.has(x.id) && x.dayKey === r.dayKey)) return false;
+  const twins = nm.rows.filter(x => x.week === nm.entry.week && x.dayKey === r.dayKey && !x.superset_group === !r.superset_group);
+  return !twins.length || twins.some(x => nm.sel.has(x.id));
+}
+function nmReviewItems() {
+  const weeks = new Set(nmChosenWeeks()), note = nmCleanNote(nm.note);
+  const days = new Set(nm.rows.filter(x => nm.sel.has(x.id)).map(x => x.dayKey));
+  return nm.rows.filter(r => weeks.has(r.week)).map(r => {
+    const has = nmHasNote(r.notes, note);
+    const dflt = nmDefaultOn(r);
+    return { ...r, has, hasNote: !!String(r.notes ?? '').trim(), otherDay: !days.has(r.dayKey), dflt, on: !has && (nm.override.has(r.id) ? nm.override.get(r.id) : dflt) };
+  });
+}
+
+// ----- Pantallas -----
+const NM_CHECK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>';
+function nmOptHtml({ k, on, title, sub, tags = [], click, disabled }) {
+  return `<button type="button" class="nm-opt" data-k="${escHtml(k)}" aria-pressed="${!!on}" onclick="${click}"${disabled ? ' disabled' : ''}>
+    <span class="nm-box" aria-hidden="true">${NM_CHECK}</span>
+    <span class="nm-opt-main"><span class="nm-opt-title">${escHtml(title)}</span>${sub ? `<span class="nm-opt-sub">${escHtml(sub)}</span>` : ''}</span>
+    ${tags.length ? `<span class="nm-tags">${tags.map(t => `<span class="nm-tag">${escHtml(t)}</span>`).join('')}</span>` : ''}
+  </button>`;
+}
+function nmCircuit(r) { return r.superset_group ? `Circuito ${r.superset_group}` : ''; }
+function nmPresc(r) {
+  const n = r.superset_group && r.circuit_rounds ? r.circuit_rounds : r.sets;
+  return [nmCircuit(r), n || r.reps_range ? `${n || '-'}×${r.reps_range || '-'}` : ''].filter(Boolean).join(' · ');
+}
+function nmWeekName(w) { return weekLabelFor(w) + (isDeloadWeek(w) ? ' · Deload' : ''); }
+
+function nmView() {
+  if (nm.step === 'loading') return { title: 'Agregar nota', sub: '', body: '<div class="spinner" style="margin:30px auto;"></div>', foot: '' };
+  const btn = (label, click, disabled, ghost) => `<button type="button" class="nm-btn${ghost ? ' is-ghost' : ''}" data-k="${ghost ? 'ghost' : 'main'}" onclick="${click}"${disabled ? ' disabled' : ''}>${label}</button>`;
+  if (nm.step === 'days') {
+    const rows = nm.rows.filter(r => r.week === nm.entry.week);
+    const n = new Set(rows.filter(r => nm.sel.has(r.id)).map(r => r.dayKey)).size;
+    return { title: '¿En cuáles días?', sub: `${nm.name} aparece ${rows.length} veces en la ${weekLabelFor(nm.entry.week)}`,
+      body: rows.map(r => nmOptHtml({ k: 'd' + r.id, on: nm.sel.has(r.id), title: r.dayName, sub: nmPresc(r), tags: r.id === nm.entry.id ? ['desde aquí'] : [], click: `nmToggleDay('${r.id}')` })).join('')
+        + '<p class="nm-hint">Después podés ajustar cada semana por separado.</p>',
+      foot: btn(`Continuar con ${n} ${n === 1 ? 'día' : 'días'}`, "nmGo('weeks')", !n) };
+  }
+  if (nm.step === 'weeks') {
+    const next = nmNextWeeks(), past = nm.status.past, entry = nm.entry.week;
+    const range = !next.length ? 'No quedan semanas por delante' : next.length === 1 ? weekLabelFor(next[0]) : `Semanas ${next[0]} a ${next[next.length - 1]}`;
+    const warn = next.length && past.has(entry) ? `La ${weekLabelFor(entry)}, donde estás, ya pasó y queda fuera.` : '';
+    const days = [...new Set(nm.rows.filter(r => nm.sel.has(r.id)).map(r => r.dayName))];
+    const n = nmChosenWeeks().length;
+    return { title: '¿En qué semanas?', sub: `Para ${nmList(days)}`,
+      body: nmOptHtml({ k: 'one', on: nm.mode === 'one', title: 'Solo esta semana', sub: nmWeekName(entry) + (past.has(entry) ? ' · pasada' : ''), click: "nmSetMode('one')" })
+        + nmOptHtml({ k: 'next', on: nm.mode === 'next', title: 'Esta y todas las siguientes', sub: range + (warn ? '. ' + warn : ''), click: "nmSetMode('next')", disabled: !next.length })
+        + nmOptHtml({ k: 'pick', on: nm.mode === 'pick', title: 'Escoger semanas', sub: 'Tocá las que querás', click: "nmSetMode('pick')" })
+        + (nm.mode === 'pick' ? `<div class="nm-chips" role="group" aria-label="Semanas">${nm.weeks.map(w => {
+            const marks = [past.has(w) ? 'pasada' : w === nm.status.current ? 'actual' : '', isDeloadWeek(w) ? 'Deload' : ''].filter(Boolean).join(' · ');
+            return `<button type="button" class="nm-chip${past.has(w) ? ' is-past' : ''}${isDeloadWeek(w) ? ' is-dl' : ''}" data-k="w${w}" aria-pressed="${nm.pick.has(w)}" onclick="nmToggleWeek(${w})"><span>Sem ${w}</span>${marks ? `<small>${marks}</small>` : ''}</button>`;
+          }).join('')}</div>` : '')
+        + `<p class="nm-hint">${n} ${n === 1 ? 'semana elegida' : 'semanas elegidas'}. ${escHtml(nm.status.text)}</p>`,
+      foot: btn('Continuar', "nmGo('note')", !n) };
+  }
+  if (nm.step === 'note') {
+    return { title: 'Escribí la nota', sub: nm.name,
+      body: `<label for="nm-note" class="nm-lbl">Nota nueva</label>
+        <textarea id="nm-note" class="nm-text" rows="4" data-k="note" oninput="nmOnNote(this.value)">${escHtml(nm.note)}</textarea>
+        <div id="nm-cues" class="cue-list"></div>`,
+      foot: btn('Revisar', "nmGo('review')", !nmCleanNote(nm.note)) };
+  }
+  if (nm.step === 'review') {
+    const items = nmReviewItems(), on = items.filter(x => x.on).length;
+    const body = nmChosenWeeks().map(w => {
+      const list = items.filter(x => x.week === w);
+      return `<div class="nm-week">${escHtml(nmWeekName(w))}${nm.status.past.has(w) ? ' · pasada' : ''}</div>`
+        + (list.length ? list.map(r => {
+          const sub = [nmCircuit(r), r.has ? '' : (!r.on && r.dflt ? 'Lo desmarcaste' : !r.on && r.otherDay ? 'No es un día que elegiste' : !r.on && !r.dflt ? 'No la marcaste en los días' : '')].filter(Boolean).join(' · ');
+          const tags = [r.otherDay ? 'otro día' : '', r.has ? 'ya la tiene' : r.hasNote ? 'ya tiene nota' : ''].filter(Boolean);
+          const open = nm.open.has(r.id);
+          return `<div class="nm-item">${nmOptHtml({ k: 'r' + r.id, on: r.on, title: r.dayName, sub, tags, click: `nmToggleRow('${r.id}')`, disabled: r.has })}
+            ${r.hasNote ? `<button type="button" class="nm-link" data-k="v${r.id}" aria-expanded="${open}" onclick="nmToggleView('${r.id}')">${open ? 'Ocultar la nota' : 'Ver la nota que tiene'}</button>` : ''}
+            ${open ? `<div class="nm-current">${escHtml(r.notes)}</div>` : ''}</div>`;
+        }).join('') : '<p class="nm-hint">No aparece en esta semana</p>');
+    }).join('');
+    return { title: 'Revisá antes de aplicar', sub: 'La nota se agrega abajo de lo que ya haya', body,
+      foot: btn(nm.busy ? 'Aplicando…' : `Agregar en ${nmPlaces(on)}`, 'nmApply()', nm.busy || !on) };
+  }
+  return nmDoneView(btn);
+}
+
+function nmSummaryByWeek(items) {
+  const weeks = sortPlanWeeks([...new Set(items.map(i => i.week))]);
+  return weeks.map(w => {
+    const names = items.filter(i => i.week === w).map(i => i.day + (i.circuit ? ` (Circuito ${i.circuit})` : ''));
+    const counted = [...new Set(names)].map(n => { const c = names.filter(x => x === n).length; return c > 1 ? `${n} ×${c}` : n; });
+    return `${nmWeekName(w)}: ${nmList(counted)}`;
+  });
+}
+function nmDoneView(btn) {
+  const r = nm.result, ok = r.applied.length, bad = r.left.length;
+  const title = ok && !bad ? 'Nota agregada' : ok ? 'Se agregó en parte' : 'No se agregó en ningún lugar';
+  const weeks = new Set(r.applied.map(i => i.week)).size;
+  const body = `${ok ? `<div class="nm-card"><strong>${escHtml(r.note)}</strong>${nmSummaryByWeek(r.applied).map(l => `<span>${escHtml(l)}</span>`).join('')}</div>` : ''}
+    ${bad ? `<div class="nm-card is-warn" role="alert"><strong>Sin aplicar</strong>${r.left.map(i => `<span>${escHtml(`${weekLabelFor(i.week)} · ${i.day}${i.circuit ? ` (Circuito ${i.circuit})` : ''}: ${i.reason}`)}</span>`).join('')}</div>` : ''}
+    ${r.cueText ? `<p class="nm-hint">${escHtml(r.cueText)}</p>` : ''}
+    ${r.undone ? `<p class="nm-hint" role="status">${escHtml(r.undone)}</p>` : ''}`;
+  const bar = r.canUndo && !r.undone ? `<div class="nm-undo" role="status"><span>Agregada en ${nmPlaces(ok)}</span><button type="button" data-k="undo" onclick="nmUndoFromDone()">Deshacer</button></div>` : '';
+  return { title, sub: ok ? `${nmPlaces(ok)} en ${weeks} ${weeks === 1 ? 'semana' : 'semanas'}` : '', body, foot: bar + btn('Volver al programa', 'nmClose()') };
+}
+
+function nmRender() {
+  if (!nm) return;
+  let ov = document.getElementById('nm-overlay');
+  if (!ov) {
+    ov = document.createElement('div'); ov.id = 'nm-overlay'; ov.className = 'nm-overlay';
+    ov.innerHTML = '<div class="nm-sheet" role="dialog" aria-modal="true" aria-labelledby="nm-title"></div>';
+    document.body.appendChild(ov);
+  }
+  const sheet = ov.firstElementChild;
+  const same = sheet.dataset.step === nm.step;
+  const scroll = same ? sheet.querySelector('.nm-body')?.scrollTop || 0 : 0;
+  const focus = same ? document.activeElement?.closest?.('#nm-overlay [data-k]')?.dataset.k : null;
+  const v = nmView();
+  const order = nm.hasDays ? ['days', 'weeks', 'note', 'review'] : ['weeks', 'note', 'review'];
+  const i = order.indexOf(nm.step);
+  sheet.dataset.step = nm.step;
+  sheet.innerHTML = `
+    <div class="nm-head">
+      ${i >= 0 ? `<div class="nm-step"><span>Paso ${i + 1} de ${order.length}</span>${i > 0 ? `<button type="button" class="nm-link" data-k="back" onclick="nmGo('${order[i - 1]}')"${nm.busy ? ' disabled' : ''}>Atrás</button>` : ''}</div>` : ''}
+      <div class="nm-head-row"><div><h2 id="nm-title">${escHtml(v.title)}</h2>${v.sub ? `<div class="nm-sub">${escHtml(v.sub)}</div>` : ''}</div>
+        <button type="button" class="nm-x" aria-label="Cerrar" data-k="close" onclick="nmClose()"${nm.busy ? ' disabled' : ''}>${icon('x', 22)}</button></div>
+    </div>
+    <div class="nm-body">${v.body}</div>
+    ${v.foot ? `<div class="nm-foot">${v.foot}</div>` : ''}`;
+  sheet.querySelector('.nm-body').scrollTop = scroll;
+  if (nm.step === 'note') cueMount('nm-cues', nm.key, 'nm-note');
+  if (focus) sheet.querySelector(`[data-k="${CSS.escape(focus)}"]`)?.focus({ preventScroll: true });
+}
+function nmGo(step) { if (!nm || nm.busy) return; nm.step = step; nmRender(); }
+const nmRowId = id => nm.rows.find(r => String(r.id) === String(id))?.id;
+function nmToggleDay(id) { const k = nmRowId(id); nm.sel.has(k) ? nm.sel.delete(k) : nm.sel.add(k); nm.override.clear(); nmRender(); }
+function nmSetMode(m) { nm.mode = m; nmRender(); }
+function nmToggleWeek(w) { nm.pick.has(w) ? nm.pick.delete(w) : nm.pick.add(w); nmRender(); }
+function nmOnNote(v) { nm.note = v; const b = document.querySelector('#nm-overlay .nm-foot .nm-btn'); if (b) b.disabled = !nmCleanNote(v); }
+function nmToggleRow(id) { const it = nmReviewItems().find(x => String(x.id) === String(id)); if (!it || it.has || nm.busy) return; nm.override.set(it.id, !it.on); nmRender(); }
+function nmToggleView(id) { const k = nmRowId(id); nm.open.has(k) ? nm.open.delete(k) : nm.open.add(k); nmRender(); }
+
+function nmDismiss() { document.getElementById('nm-overlay')?.remove(); nm = null; }
+async function nmClose() {
+  if (!nm || nm.busy) return;
+  if (nm.step !== 'done' && nmCleanNote(nm.note) && !(await appConfirm('¿Salir sin agregar la nota?'))) return;
+  nmDismiss();
+}
+
+// ----- Escritura -----
+// Escribe SOLO la nota de ese ejercicio y solo si sigue igual a como se leyó.
+// Devuelve 'applied', 'changed' (se editó mientras tanto), 'failed' (no se guardó) o 'unknown'
+// (se cortó la conexión y no se pudo comprobar).
+async function nmWriteNote(id, expected, next) {
+  const read = async () => { const { data, error } = await sb.from('exercises').select('notes').eq('id', id).maybeSingle(); if (error) throw error; return data; };
+  try {
+    let q = sb.from('exercises').update({ notes: next }).eq('id', id);
+    if (expected == null) q = q.is('notes', null);
+    else if (encodeURIComponent(expected).length <= 4000) q = q.eq('notes', expected); // el filtro viaja en la URL
+    else if ((await read())?.notes !== expected) return 'changed';
+    const { data, error } = await q.select('id');
+    if (!error) return data && data.length ? 'applied' : 'changed';
+  } catch (e) { /* abajo se confirma qué quedó */ }
+  try { const now = await read(); return now && (now.notes ?? null) === (next ?? null) ? 'applied' : 'failed'; } catch (e) { return 'unknown'; }
+}
+async function nmReadExercises(ids) {
+  let out = [];
+  for (const chunk of bulkChunks(ids)) {
+    const { data, error } = await sb.from('exercises').select('id,plan_day_id,name,notes').in('id', chunk);
+    if (error) throw error;
+    out = out.concat(data || []);
+  }
+  return new Map(out.map(e => [String(e.id), e]));
+}
+
+async function nmApply() {
+  const me = nm;
+  if (!me || me.busy || me.step !== 'review') return;
+  const note = nmCleanNote(me.note), targets = nmReviewItems().filter(x => x.on);
+  if (!note || !targets.length) return;
+  me.busy = true; nmRender();
+  const fail = msg => { me.busy = false; nmRender(); showToast(msg, 'error', 6000); };
+  // 1) Releer el valor actual de cada destino
+  let now, dayIds;
+  try {
+    now = await nmReadExercises(targets.map(t => t.id));
+    dayIds = new Set((await bulkFetchAll(() => sb.from('monthly_plans').select('id').eq('client_id', me.clientId).order('id'))).map(d => d.id));
+  } catch (e) { fail('No se pudo leer el programa. No se aplicó nada.'); return; }
+  const items = [], left = [];
+  targets.forEach(t => {
+    const c = now.get(String(t.id));
+    const base = { id: t.id, plan_day_id: t.plan_day_id, week: t.week, day: t.dayName, circuit: t.superset_group || null };
+    if (!c || !dayIds.has(c.plan_day_id)) left.push({ ...base, reason: 'ya no existe' });
+    else if (exxKey(c.name) !== me.key) left.push({ ...base, reason: 'ahora es otro ejercicio' });
+    else if (nmHasNote(c.notes, note)) left.push({ ...base, reason: 'ya la tenía' });
+    else items.push({ ...base, before: c.notes ?? null, after: nmAppend(c.notes, note), status: 'pending' });
+  });
+  let batchId = null;
+  if (items.length) {
+    // 2) Respaldo: sin él no se modifica nada
+    let res;
+    try { res = await sb.from('program_note_edits').insert({ client_id: me.clientId, exercise_key: me.key, exercise_name: me.name, note_added: note, items }).select('id').maybeSingle(); }
+    catch (e) { res = { error: e }; }
+    if (res.error || !res.data) { fail(nmBackupError(res.error)); return; }
+    batchId = res.data.id;
+    // 3) Aplicar, uno por uno
+    for (const it of items) it.status = await nmWriteNote(it.id, it.before, it.after);
+    await nmSaveBatch(batchId, { items });
+  }
+  const reasons = { changed: 'se editó mientras tanto', failed: 'no se pudo guardar', unknown: 'no pude comprobar si se guardó: revisalo o tocá Deshacer' };
+  const applied = items.filter(i => i.status === 'applied');
+  me.result = { note, batchId, applied, canUndo: items.some(i => i.status === 'applied' || i.status === 'unknown'), left: left.concat(items.filter(i => i.status !== 'applied').map(i => ({ ...i, reason: reasons[i.status] }))) };
+  if (applied.length) {
+    const saved = await cueSave(me.key, note, me.clientId); // una sola vez, se aplique en uno o en varios
+    me.result.cueText = saved ? 'También quedó guardada en la memoria de cues de este ejercicio.' : 'La nota se aplicó, pero no quedó en la memoria de cues.';
+    if (!saved) showToast(me.result.cueText, 'error', 5000);
+  }
+  me.busy = false; me.step = 'done';
+  nmRender();
+  nmAfterWrite(me.clientId, applied.map(i => i.plan_day_id));
+}
+function nmBackupError(error) {
+  const missing = error && (['42P01', 'PGRST205', '42501'].includes(error.code) || /program_note_edits/.test(error.message || ''));
+  return missing ? 'No se pudo guardar el respaldo: falta correr migration_coach_cues.sql. No se aplicó nada.' : 'No se pudo guardar el respaldo. No se aplicó nada.';
+}
+async function nmSaveBatch(id, fields) {
+  try { const { error } = await sb.from('program_note_edits').update(fields).eq('id', id); return !error; } catch (e) { return false; }
+}
+// Refresca los días abiertos (para que "Editar" no tenga la nota vieja) y el acceso al último cambio
+function nmAfterWrite(clientId, planDayIds) {
+  if (!currentClient || currentClient.id !== clientId) return;
+  bulk.loaded = false;
+  [...new Set(planDayIds)].forEach(pd => { const el = document.getElementById('coach-day-exs-' + pd); if (el && !el.querySelector('.spinner')) reloadDayExercises(pd); });
+  nmLoadLast();
+}
+
+// ----- Deshacer (solo ese lote) -----
+// Restaura únicamente donde la nota sigue como la dejó el lote; lo editado después no se pisa.
+async function nmUndo(batchId) {
+  if (nmUndoBusy) return null;
+  nmUndoBusy = true;
+  try {
+    const stop = msg => { showToast(msg, 'error', 5000); return null; };
+    let batch, now;
+    try {
+      const { data, error } = await sb.from('program_note_edits').select('*').eq('id', batchId).maybeSingle();
+      if (error || !data) throw error || new Error('sin lote');
+      batch = data;
+      if (batch.reverted_at) { showToast('Ese cambio ya se deshizo.'); nmLoadLast(); return null; }
+      now = await nmReadExercises((batch.items || []).map(i => i.id));
+    } catch (e) { return stop('No se pudo leer el cambio. No se deshizo nada.'); }
+    const items = (batch.items || []).map(i => ({ ...i }));
+    const done = [], kept = [];
+    let retry = false;
+    for (const it of items) {
+      if (!['applied', 'pending', 'unknown', 'retry'].includes(it.status)) continue; // nunca se aplicó, o ya está resuelto
+      const c = now.get(String(it.id));
+      const where = `${weekLabelFor(it.week)} · ${it.day}${it.circuit ? ` (Circuito ${it.circuit})` : ''}`;
+      if (!c) { it.status = 'gone'; kept.push(`${where}: el ejercicio ya no existe`); continue; }
+      if ((c.notes ?? null) === (it.before ?? null)) { it.status = 'reverted'; continue; }
+      const r = c.notes === it.after ? await nmWriteNote(it.id, it.after, it.before) : 'changed';
+      if (r === 'applied') { it.status = 'reverted'; done.push(it); }
+      else if (r === 'changed') { it.status = 'edited'; kept.push(`${where}: la nota se editó después`); }
+      else { it.status = 'retry'; retry = true; kept.push(`${where}: no se pudo restaurar, probá de nuevo`); }
+    }
+    const saved = await nmSaveBatch(batchId, retry ? { items } : { items, reverted_at: new Date().toISOString() });
+    nmAfterWrite(batch.client_id, done.map(i => i.plan_day_id));
+    const text = `${done.length} de ${done.length + kept.length} ${done.length + kept.length === 1 ? 'nota restaurada' : 'notas restauradas'}.`;
+    if (kept.length) await appDialog({ title: 'Quedaron notas sin revertir', text: `${text}\n\n${kept.join('\n')}`, okLabel: 'Entendido', cancelLabel: 'Cerrar' });
+    else showToast(saved ? text : text + ' No se pudo marcar el cambio como deshecho.', saved ? 'success' : 'error', 4000);
+    return { text, kept, retry };
+  } finally { nmUndoBusy = false; }
+}
+async function nmUndoFromDone() {
+  const me = nm;
+  if (!me || me.busy) return;
+  me.busy = true; nmRender();
+  const r = await nmUndo(me.result.batchId);
+  me.busy = false;
+  if (r && !r.retry) me.result.undone = r.kept.length ? `Deshecho en parte. ${r.text}` : `Cambio deshecho. ${r.text}`;
+  nmRender();
+}
+async function nmUndoLast(batchId, btn) {
+  if (btn) btn.disabled = true;
+  await nmUndo(batchId);
+  if (btn) btn.disabled = false;
+}
+// Acceso "Último cambio de notas": el lote más reciente sin deshacer que haya aplicado algo
+async function nmLoadLast() {
+  const el = document.getElementById('nm-last');
+  const cid = bulk.clientId;
+  if (!el || !cid) return;
+  let data = null;
+  try {
+    const res = await sb.from('program_note_edits').select('id,created_at,exercise_name,note_added,items')
+      .eq('client_id', cid).is('reverted_at', null).order('created_at', { ascending: false }).limit(10);
+    if (!res.error) data = res.data;
+  } catch (e) { /* sin la tabla o sin red: no se muestra */ }
+  if (bulk.clientId !== cid) return;
+  const open = i => ['applied', 'pending', 'unknown', 'retry'].includes(i.status);
+  const last = (data || []).find(b => (b.items || []).some(open));
+  if (!last) { el.innerHTML = ''; return; }
+  const items = last.items.filter(open);
+  const when = new Date(last.created_at);
+  const day = when.toDateString() === new Date().toDateString() ? 'hoy' : when.toLocaleDateString('es-CR', { day: 'numeric', month: 'short' });
+  el.innerHTML = `<section class="bk-last" aria-label="Último cambio de notas">
+      <div style="display:flex;align-items:center;gap:8px;color:#1E7A3C;">
+        ${icon('check', 18)}<span style="font-size:11px;font-weight:700;letter-spacing:0.1em;">ÚLTIMO CAMBIO DE NOTAS</span>
+        <span style="margin-left:auto;font-size:12px;color:var(--gray5);">${day} · ${when.toLocaleTimeString('es-CR', { hour: 'numeric', minute: '2-digit', hour12: true })}</span>
+      </div>
+      <span style="font-size:16px;font-weight:700;line-height:1.3;">${escHtml(last.exercise_name)}</span>
+      <span class="nm-quote">${escHtml(last.note_added)}</span>
+      <span style="font-size:13px;color:var(--gray5);">${nmPlaces(items.length)} · ${bulkWeeksText(items.map(i => i.week))}</span>
+      <button type="button" class="bk-undo-btn" onclick="nmUndoLast('${last.id}', this)"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-15-6.7L3 13"/></svg>Deshacer este cambio</button>
+    </section>`;
+}
+
+// ===== MEMORIA DE CUES (solo coach) =====
+// Compartida entre clientes por nombre de ejercicio. Ninguna vista del cliente la consulta.
+const cueViews = {}; // por contenedor: { key, targetId, list, names, limit, removed, copied }
+const CUE_FEW = 3;
+
+// Qué guardar al editar una nota: si solo se agregaron líneas, lo agregado; si se reescribió,
+// el texto nuevo completo. Nota vacía, sin cambios o solo con líneas borradas: nada.
+function cueFromEdit(before, after) {
+  const a = nmLines(before).filter(Boolean), b = nmLines(after).filter(Boolean);
+  if (!b.length) return '';
+  if (!a.length) return nmCleanNote(after);
+  const added = [];
+  let i = 0;
+  b.forEach(line => { if (i < a.length && line === a[i]) i++; else added.push(line); });
+  if (i === a.length) return added.join('\n');
+  let j = 0;
+  a.forEach(line => { if (j < b.length && line === b[j]) j++; });
+  return j === b.length ? '' : nmCleanNote(after);
+}
+
+// Texto repetido: no se duplica; se actualiza el último cliente y la fecha, y vuelve a verse
+async function cueSave(exerciseKey, text, clientId) {
+  const clean = nmCleanNote(text);
+  if (!clean || !exerciseKey || currentUser?.role !== 'coach') return true;
+  const textKey = exxKey(clean);
+  const find = async () => {
+    const rows = await bulkFetchAll(() => sb.from('coach_exercise_cues').select('id,text_key').eq('exercise_key', exerciseKey).order('id'));
+    return rows.find(c => c.text_key === textKey);
+  };
+  try {
+    const used = { client_id: clientId, last_used_at: new Date().toISOString(), hidden_at: null };
+    let found = await find();
+    if (!found) {
+      const { error } = await sb.from('coach_exercise_cues').insert({ exercise_key: exerciseKey, cue_text: clean, text_key: textKey, ...used });
+      if (!error) return true;
+      if (error.code !== '23505') return false;
+      found = await find();
+      if (!found) return false;
+    }
+    const { error } = await sb.from('coach_exercise_cues').update(used).eq('id', found.id);
+    return !error;
+  } catch (e) { return false; }
+}
+
+async function cueMount(elId, key, targetId) {
+  const el = document.getElementById(elId);
+  if (!el) return;
+  const view = cueViews[elId] = { key, targetId, list: [], names: new Map(), limit: CUE_FEW, removed: new Set(), copied: new Set() };
+  el.innerHTML = '';
+  if (!key || currentUser?.role !== 'coach') return;
+  try {
+    const rows = await bulkFetchAll(() => sb.from('coach_exercise_cues').select('id,cue_text,client_id,last_used_at,created_at')
+      .eq('exercise_key', key).is('hidden_at', null).order('id'));
+    const ids = [...new Set(rows.map(r => r.client_id).filter(Boolean))];
+    if (ids.length) {
+      const { data } = await sb.from('clients').select('id,name').in('id', ids);
+      (data || []).forEach(c => view.names.set(c.id, c.name));
+    }
+    if (cueViews[elId] !== view) return;
+    // Más recientes primero; los que no tengan fecha de uso, al final
+    view.list = rows.sort((a, b) => String(b.last_used_at || '').localeCompare(String(a.last_used_at || '')) || String(b.created_at || '').localeCompare(String(a.created_at || '')));
+    cueRender(elId);
+  } catch (e) { /* sin la tabla o sin red: no se muestra la lista */ }
+}
+function cueRender(elId) {
+  const el = document.getElementById(elId), v = cueViews[elId];
+  if (!el || !v) return;
+  if (!v.list.length) { el.innerHTML = ''; return; }
+  const count = v.list.filter(c => !v.removed.has(String(c.id))).length;
+  const more = v.list.length - Math.min(v.limit, v.list.length);
+  el.innerHTML = `<div class="nm-lbl">Cues que ya usaste (${count})</div>`
+    + v.list.slice(0, v.limit).map(c => {
+      if (v.removed.has(String(c.id))) return `<div class="cue-gone" role="status"><span>Cue quitado</span><button type="button" class="nm-link" onclick="cueRestore('${elId}','${c.id}')">Deshacer</button></div>`;
+      const date = c.last_used_at ? new Date(c.last_used_at).toLocaleDateString('es-CR', { day: 'numeric', month: 'short' }) : '';
+      const meta = [v.names.get(c.client_id), date, v.copied.has(String(c.id)) ? 'copiado arriba' : ''].filter(Boolean).join(' · ');
+      return `<div class="cue"><button type="button" class="cue-use" onclick="cueUse('${elId}','${c.id}')"><span class="cue-text">${escHtml(c.cue_text)}</span>${meta ? `<span class="cue-meta">${escHtml(meta)}</span>` : ''}</button>
+        <button type="button" class="cue-del" aria-label="Quitar este cue de la memoria" onclick="cueRemove('${elId}','${c.id}')">${icon('x', 18)}</button></div>`;
+    }).join('')
+    + (more ? `<button type="button" class="nm-link" onclick="cueMore('${elId}')">Ver más (${more})</button>` : '')
+    + '<p class="nm-hint">Tocá un cue para copiarlo y editarlo. Solo los ves vos.</p>';
+}
+function cueMore(elId) { const v = cueViews[elId]; if (!v) return; v.limit = v.list.length; cueRender(elId); }
+// Copia al campo para editarlo. Nunca guarda ni aplica nada.
+function cueUse(elId, id) {
+  const v = cueViews[elId], c = v?.list.find(x => String(x.id) === String(id));
+  const field = v && document.getElementById(v.targetId);
+  if (!c || !field) return;
+  field.value = nmAppend(field.value, c.cue_text);
+  field.dispatchEvent(new Event('input', { bubbles: true }));
+  v.copied.add(String(id));
+  cueRender(elId);
+}
+// Quitar y recuperar solo cambian hidden_at: ninguna nota de ningún cliente se toca
+async function cueSetHidden(elId, id, hidden) {
+  const v = cueViews[elId];
+  if (!v || currentUser?.role !== 'coach') return;
+  let error;
+  try { ({ error } = await sb.from('coach_exercise_cues').update({ hidden_at: hidden ? new Date().toISOString() : null }).eq('id', id)); }
+  catch (e) { error = e; }
+  if (error) { showToast(hidden ? 'No se pudo quitar el cue.' : 'No se pudo recuperar el cue.', 'error'); return; }
+  if (cueViews[elId] !== v) return;
+  hidden ? v.removed.add(String(id)) : v.removed.delete(String(id));
+  cueRender(elId);
+}
+function cueRemove(elId, id) { return cueSetHidden(elId, id, true); }
+function cueRestore(elId, id) { return cueSetHidden(elId, id, false); }
 
 // ===== PLAN BUILDER =====
 async function showPlanBuilder() {
@@ -13790,12 +14441,15 @@ function appDialog(opts) {
         ${opts.text ? `<div style="font-size:13px;color:var(--gray5);line-height:1.5;margin-bottom:14px;white-space:pre-line;">${esc(opts.text)}</div>` : ''}
         ${hasInput ? `<input id="app-dlg-in" class="form-input" type="${opts.inputType === 'date' ? 'date' : 'text'}" value="${esc(opts.input)}" aria-label="${esc(opts.title)}" style="width:100%;box-sizing:border-box;margin-bottom:14px;">` : ''}
         <button type="button" id="app-dlg-ok" style="width:100%;padding:12px;border-radius:12px;background:#C24E18;border:0;color:#fff;font-size:13px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;margin-bottom:10px;">${esc(opts.okLabel || 'Aceptar')}</button>
+        ${opts.altLabel ? `<button type="button" id="app-dlg-alt" style="width:100%;padding:12px;border-radius:12px;background:var(--white);border:1.5px solid #C24E18;color:#C24E18;font-size:13px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;margin-bottom:10px;">${esc(opts.altLabel)}</button>` : ''}
         <button type="button" id="app-dlg-no" style="width:100%;padding:12px;border-radius:12px;background:var(--gray1);border:1.5px solid var(--gray2);font-size:13px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;">${esc(opts.cancelLabel || 'Cancelar')}</button>
       </div>`;
     const done = v => { pop.remove(); resolve(v); };
     const inp = () => pop.querySelector('#app-dlg-in');
     pop.querySelector('#app-dlg-ok').onclick = () => done(hasInput ? inp().value : true);
     pop.querySelector('#app-dlg-no').onclick = () => done(null);
+    const alt = pop.querySelector('#app-dlg-alt');
+    if (alt) alt.onclick = () => done('alt');
     pop.onclick = e => { if (e.target === pop) done(null); };
     document.body.appendChild(pop);
     if (hasInput) { const i = inp(); i.addEventListener('keydown', e => { if (e.key === 'Enter') done(i.value); }); setTimeout(() => { i.focus(); if (i.type === 'text') i.select(); }, 30); }
@@ -21325,6 +21979,7 @@ function addFromLibrary(ex) {
     else if(ex.muscle_group){mSel.value='custom';document.getElementById('edit-custom-muscle').value=ex.muscle_group;document.getElementById('edit-custom-muscle-group').style.display='block';}
     else{mSel.value='';}
     document.getElementById('edit-ex-video').value = ex.video_url || '';
+    cueMount('edit-ex-cues', exxKey(ex.name), 'edit-ex-notes');
     showToast('Ejercicio cambiado desde biblioteca', 'success');
     return;
   }
