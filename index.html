@@ -886,6 +886,15 @@ body.lift-mode #strongflow-btn { display:none !important; }
 .nm-undo { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:6px 6px 6px 16px; border-radius:12px; background:#1F1B16; color:#fff; font-size:14px; }
 .nm-undo button { min-height:44px; padding:0 14px; border:0; background:none; color:#FFB48A; font:700 14px 'DM Sans',sans-serif; cursor:pointer; }
 .nm-quote { font-size:13px; line-height:1.45; white-space:pre-wrap; overflow-wrap:anywhere; max-height:76px; overflow:hidden; }
+.cue-list:empty { display:none; }
+.cue-list { display:flex; flex-direction:column; gap:8px; margin-bottom:12px; }
+.nm-body .cue-list { margin-bottom:0; }
+.cue { display:flex; gap:4px; align-items:stretch; background:#fff; border:1.5px solid #E7E2DB; border-radius:12px; }
+.cue-use { flex:1; min-width:0; text-align:left; border:0; background:none; font:inherit; color:#1F1B16; padding:10px 12px; display:flex; flex-direction:column; gap:4px; cursor:pointer; }
+.cue-text { font-size:14px; line-height:1.4; white-space:pre-wrap; overflow-wrap:anywhere; }
+.cue-meta { font-size:12px; color:#665F57; }
+.cue-del { width:44px; flex:none; border:0; background:none; color:#665F57; display:flex; align-items:center; justify-content:center; cursor:pointer; }
+.cue-gone { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:4px 6px 4px 14px; border-radius:12px; background:#F1EEE9; font-size:13px; color:#665F57; }
 .bk-bar { position:sticky; bottom:0; z-index:20; background:var(--white); border:1px solid var(--gray2); border-radius:16px; padding:10px 12px; display:flex; align-items:center; gap:12px; box-shadow:0 -4px 16px rgba(26,23,20,0.08); margin-top:6px; }
 .bk-card { background:var(--white); border-radius:20px; padding:14px 18px; display:flex; flex-direction:column; gap:12px; }
 .bk-out { font-size:17px; font-weight:700; color:var(--gray5); text-decoration:line-through; text-decoration-thickness:1.5px; }
@@ -3365,7 +3374,7 @@ press plano mancuerna 3 sets, 8-10 reps"></textarea>
     <span class="modal-close" onclick="closeModal('modal-edit-ex')">×</span>
     <div class="modal-title">Editar ejercicio</div>
     <input type="hidden" id="edit-ex-id">
-    <div class="form-group"><label class="form-label">Nombre</label><input class="form-input" id="edit-ex-name"></div>
+    <div class="form-group"><label class="form-label">Nombre</label><input class="form-input" id="edit-ex-name" onchange="cueMount('edit-ex-cues', exxKey(this.value), 'edit-ex-notes')"></div>
     <div class="builder-row">
       <div style="flex:1;"><label class="form-label">Series</label><input class="builder-input" type="number" id="edit-ex-sets" style="width:100%"></div>
       <div style="flex:1;"><label class="form-label">Reps</label><input class="builder-input" id="edit-ex-reps" style="width:100%"></div>
@@ -3392,6 +3401,7 @@ press plano mancuerna 3 sets, 8-10 reps"></textarea>
     <div class="form-group"><label class="form-label">URL video</label><input class="form-input" id="edit-ex-video" placeholder="https://..."></div>
     <div class="form-group"><label class="form-label">Notas del coach</label><textarea class="form-textarea" id="edit-ex-notes" rows="3" placeholder="Instrucciones, cues, etc."></textarea></div>
     <button type="button" class="nm-entry" onclick="nmStartFromEditor()">+ Agregar nota a varios días</button>
+    <div id="edit-ex-cues" class="cue-list"></div>
     <input type="hidden" id="edit-ex-plan-day-id">
     <input type="hidden" id="edit-ex-order-index">
     <div class="form-group" id="edit-ex-circuit-section" style="display:none;">
@@ -13616,11 +13626,14 @@ function openEditEx(ex) {
     circSec.style.display='none';
   }
   editExSnapshot=editExFormState();
+  editExNotesAtOpen=document.getElementById('edit-ex-notes').value;
   showModal('modal-edit-ex');
+  cueMount('edit-ex-cues', exxKey(ex.name), 'edit-ex-notes');
 }
 
 // Lo que se vería guardado: para saber si hay cambios sin guardar
 let editExSnapshot='';
+let editExNotesAtOpen=''; // para guardar en la memoria solo lo que se cambió
 function editExFormState() {
   const v=id=>document.getElementById(id).value;
   const link=document.getElementById('edit-ex-link').checked;
@@ -13691,8 +13704,11 @@ async function saveEditedExercise() {
       others={ids,fields:{circuit_rounds:typedRounds}};
     }
   }
+  const exName=document.getElementById('edit-ex-name').value;
+  const cueText=cueFromEdit(editExNotesAtOpen, document.getElementById('edit-ex-notes').value);
+  const cueClient=currentClient.id;
   const {error}=await sb.from('exercises').update({
-    name:document.getElementById('edit-ex-name').value,
+    name:exName,
     sets:sets_val,
     reps_range:document.getElementById('edit-ex-reps').value,
     rest_seconds:parseInt(document.getElementById('edit-ex-rest').value)||60,
@@ -13707,8 +13723,11 @@ async function saveEditedExercise() {
   if(others&&others.ids.length){
     ({error:circuitError}=await sb.from('exercises').update(others.fields).in('id',others.ids));
   }
+  // La nota ya quedó guardada: si falla la memoria de cues solo se avisa
+  const cueOk=cueText?await cueSave(exxKey(exName), cueText, cueClient):true;
   closeModal('modal-edit-ex');
   if(circuitError) showToast('Se guardó este ejercicio, pero no el resto del circuito: '+circuitError.message,'error',5000);
+  else if(!cueOk) showToast('La nota se guardó, pero no quedó en la memoria de cues.','error',5000);
   else showToast('Ejercicio actualizado', 'success');
   loadCoachClientDetail(currentClient.id);
   return true;
@@ -13888,7 +13907,7 @@ function nmView() {
     return { title: 'Escribí la nota', sub: nm.name,
       body: `<label for="nm-note" class="nm-lbl">Nota nueva</label>
         <textarea id="nm-note" class="nm-text" rows="4" data-k="note" oninput="nmOnNote(this.value)">${escHtml(nm.note)}</textarea>
-        <div id="nm-cues"></div>`,
+        <div id="nm-cues" class="cue-list"></div>`,
       foot: btn('Revisar', "nmGo('review')", !nmCleanNote(nm.note)) };
   }
   if (nm.step === 'review') {
@@ -13956,6 +13975,7 @@ function nmRender() {
     <div class="nm-body">${v.body}</div>
     ${v.foot ? `<div class="nm-foot">${v.foot}</div>` : ''}`;
   sheet.querySelector('.nm-body').scrollTop = scroll;
+  if (nm.step === 'note') cueMount('nm-cues', nm.key, 'nm-note');
   if (focus) sheet.querySelector(`[data-k="${CSS.escape(focus)}"]`)?.focus({ preventScroll: true });
 }
 function nmGo(step) { if (!nm || nm.busy) return; nm.step = step; nmRender(); }
@@ -14037,6 +14057,11 @@ async function nmApply() {
   const reasons = { changed: 'se editó mientras tanto', failed: 'no se pudo guardar', unknown: 'no pude comprobar si se guardó: revisalo o tocá Deshacer' };
   const applied = items.filter(i => i.status === 'applied');
   me.result = { note, batchId, applied, canUndo: items.some(i => i.status === 'applied' || i.status === 'unknown'), left: left.concat(items.filter(i => i.status !== 'applied').map(i => ({ ...i, reason: reasons[i.status] }))) };
+  if (applied.length) {
+    const saved = await cueSave(me.key, note, me.clientId); // una sola vez, se aplique en uno o en varios
+    me.result.cueText = saved ? 'También quedó guardada en la memoria de cues de este ejercicio.' : 'La nota se aplicó, pero no quedó en la memoria de cues.';
+    if (!saved) showToast(me.result.cueText, 'error', 5000);
+  }
   me.busy = false; me.step = 'done';
   nmRender();
   nmAfterWrite(me.clientId, applied.map(i => i.plan_day_id));
@@ -14136,6 +14161,113 @@ async function nmLoadLast() {
       <button type="button" class="bk-undo-btn" onclick="nmUndoLast('${last.id}', this)"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-15-6.7L3 13"/></svg>Deshacer este cambio</button>
     </section>`;
 }
+
+// ===== MEMORIA DE CUES (solo coach) =====
+// Compartida entre clientes por nombre de ejercicio. Ninguna vista del cliente la consulta.
+const cueViews = {}; // por contenedor: { key, targetId, list, names, limit, removed, copied }
+const CUE_FEW = 3;
+
+// Qué guardar al editar una nota: si solo se agregaron líneas, lo agregado; si se reescribió,
+// el texto nuevo completo. Nota vacía, sin cambios o solo con líneas borradas: nada.
+function cueFromEdit(before, after) {
+  const a = nmLines(before).filter(Boolean), b = nmLines(after).filter(Boolean);
+  if (!b.length) return '';
+  if (!a.length) return nmCleanNote(after);
+  const added = [];
+  let i = 0;
+  b.forEach(line => { if (i < a.length && line === a[i]) i++; else added.push(line); });
+  if (i === a.length) return added.join('\n');
+  let j = 0;
+  a.forEach(line => { if (j < b.length && line === b[j]) j++; });
+  return j === b.length ? '' : nmCleanNote(after);
+}
+
+// Texto repetido: no se duplica; se actualiza el último cliente y la fecha, y vuelve a verse
+async function cueSave(exerciseKey, text, clientId) {
+  const clean = nmCleanNote(text);
+  if (!clean || !exerciseKey || currentUser?.role !== 'coach') return true;
+  const textKey = exxKey(clean);
+  const find = async () => {
+    const rows = await bulkFetchAll(() => sb.from('coach_exercise_cues').select('id,text_key').eq('exercise_key', exerciseKey).order('id'));
+    return rows.find(c => c.text_key === textKey);
+  };
+  try {
+    const used = { client_id: clientId, last_used_at: new Date().toISOString(), hidden_at: null };
+    let found = await find();
+    if (!found) {
+      const { error } = await sb.from('coach_exercise_cues').insert({ exercise_key: exerciseKey, cue_text: clean, text_key: textKey, ...used });
+      if (!error) return true;
+      if (error.code !== '23505') return false;
+      found = await find();
+      if (!found) return false;
+    }
+    const { error } = await sb.from('coach_exercise_cues').update(used).eq('id', found.id);
+    return !error;
+  } catch (e) { return false; }
+}
+
+async function cueMount(elId, key, targetId) {
+  const el = document.getElementById(elId);
+  if (!el) return;
+  const view = cueViews[elId] = { key, targetId, list: [], names: new Map(), limit: CUE_FEW, removed: new Set(), copied: new Set() };
+  el.innerHTML = '';
+  if (!key || currentUser?.role !== 'coach') return;
+  try {
+    const rows = await bulkFetchAll(() => sb.from('coach_exercise_cues').select('id,cue_text,client_id,last_used_at,created_at')
+      .eq('exercise_key', key).is('hidden_at', null).order('id'));
+    const ids = [...new Set(rows.map(r => r.client_id).filter(Boolean))];
+    if (ids.length) {
+      const { data } = await sb.from('clients').select('id,name').in('id', ids);
+      (data || []).forEach(c => view.names.set(c.id, c.name));
+    }
+    if (cueViews[elId] !== view) return;
+    // Más recientes primero; los que no tengan fecha de uso, al final
+    view.list = rows.sort((a, b) => String(b.last_used_at || '').localeCompare(String(a.last_used_at || '')) || String(b.created_at || '').localeCompare(String(a.created_at || '')));
+    cueRender(elId);
+  } catch (e) { /* sin la tabla o sin red: no se muestra la lista */ }
+}
+function cueRender(elId) {
+  const el = document.getElementById(elId), v = cueViews[elId];
+  if (!el || !v) return;
+  if (!v.list.length) { el.innerHTML = ''; return; }
+  const count = v.list.filter(c => !v.removed.has(String(c.id))).length;
+  const more = v.list.length - Math.min(v.limit, v.list.length);
+  el.innerHTML = `<div class="nm-lbl">Cues que ya usaste (${count})</div>`
+    + v.list.slice(0, v.limit).map(c => {
+      if (v.removed.has(String(c.id))) return `<div class="cue-gone" role="status"><span>Cue quitado</span><button type="button" class="nm-link" onclick="cueRestore('${elId}','${c.id}')">Deshacer</button></div>`;
+      const date = c.last_used_at ? new Date(c.last_used_at).toLocaleDateString('es-CR', { day: 'numeric', month: 'short' }) : '';
+      const meta = [v.names.get(c.client_id), date, v.copied.has(String(c.id)) ? 'copiado arriba' : ''].filter(Boolean).join(' · ');
+      return `<div class="cue"><button type="button" class="cue-use" onclick="cueUse('${elId}','${c.id}')"><span class="cue-text">${escHtml(c.cue_text)}</span>${meta ? `<span class="cue-meta">${escHtml(meta)}</span>` : ''}</button>
+        <button type="button" class="cue-del" aria-label="Quitar este cue de la memoria" onclick="cueRemove('${elId}','${c.id}')">${icon('x', 18)}</button></div>`;
+    }).join('')
+    + (more ? `<button type="button" class="nm-link" onclick="cueMore('${elId}')">Ver más (${more})</button>` : '')
+    + '<p class="nm-hint">Tocá un cue para copiarlo y editarlo. Solo los ves vos.</p>';
+}
+function cueMore(elId) { const v = cueViews[elId]; if (!v) return; v.limit = v.list.length; cueRender(elId); }
+// Copia al campo para editarlo. Nunca guarda ni aplica nada.
+function cueUse(elId, id) {
+  const v = cueViews[elId], c = v?.list.find(x => String(x.id) === String(id));
+  const field = v && document.getElementById(v.targetId);
+  if (!c || !field) return;
+  field.value = nmAppend(field.value, c.cue_text);
+  field.dispatchEvent(new Event('input', { bubbles: true }));
+  v.copied.add(String(id));
+  cueRender(elId);
+}
+// Quitar y recuperar solo cambian hidden_at: ninguna nota de ningún cliente se toca
+async function cueSetHidden(elId, id, hidden) {
+  const v = cueViews[elId];
+  if (!v || currentUser?.role !== 'coach') return;
+  let error;
+  try { ({ error } = await sb.from('coach_exercise_cues').update({ hidden_at: hidden ? new Date().toISOString() : null }).eq('id', id)); }
+  catch (e) { error = e; }
+  if (error) { showToast(hidden ? 'No se pudo quitar el cue.' : 'No se pudo recuperar el cue.', 'error'); return; }
+  if (cueViews[elId] !== v) return;
+  hidden ? v.removed.add(String(id)) : v.removed.delete(String(id));
+  cueRender(elId);
+}
+function cueRemove(elId, id) { return cueSetHidden(elId, id, true); }
+function cueRestore(elId, id) { return cueSetHidden(elId, id, false); }
 
 // ===== PLAN BUILDER =====
 async function showPlanBuilder() {
@@ -21847,6 +21979,7 @@ function addFromLibrary(ex) {
     else if(ex.muscle_group){mSel.value='custom';document.getElementById('edit-custom-muscle').value=ex.muscle_group;document.getElementById('edit-custom-muscle-group').style.display='block';}
     else{mSel.value='';}
     document.getElementById('edit-ex-video').value = ex.video_url || '';
+    cueMount('edit-ex-cues', exxKey(ex.name), 'edit-ex-notes');
     showToast('Ejercicio cambiado desde biblioteca', 'success');
     return;
   }

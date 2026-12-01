@@ -47,6 +47,38 @@ alter table public.program_note_edits disable row level security;
 -- Desde 2026 Supabase no da acceso a las tablas nuevas por sí solo. Sin delete: la app no borra.
 grant select, insert, update on public.program_note_edits to anon, authenticated, service_role;
 
+-- ---------------------------------------------------------------------
+-- N2 · Memoria de cues (solo la usa la vista del coach)
+--      Un texto por ejercicio: repetirlo actualiza cliente y fecha.
+--      "Quitar" solo llena hidden_at. text_hash evita que una nota larga
+--      rompa el índice único.
+-- ---------------------------------------------------------------------
+do $do$
+declare t text;
+begin
+  select format_type(a.atttypid, a.atttypmod) into t
+  from pg_attribute a
+  where a.attrelid = 'public.clients'::regclass and a.attname = 'id' and not a.attisdropped;
+
+  execute format($f$
+    create table if not exists public.coach_exercise_cues (
+      id            uuid primary key default gen_random_uuid(),
+      exercise_key  text not null,
+      cue_text      text not null,
+      text_key      text not null,
+      text_hash     text generated always as (md5(text_key)) stored,
+      client_id     %s null references public.clients(id) on delete set null,
+      last_used_at  timestamptz null,
+      created_at    timestamptz not null default now(),
+      hidden_at     timestamptz null,
+      unique (exercise_key, text_hash)
+    )$f$, t);
+end
+$do$;
+
+alter table public.coach_exercise_cues disable row level security;
+grant select, insert, update on public.coach_exercise_cues to anon, authenticated, service_role;
+
 commit;
 
 -- ---------------------------------------------------------------------
@@ -65,11 +97,12 @@ select c.relname as tabla,
           from pg_attribute a where a.attrelid = c.oid and a.attnum > 0 and not a.attisdropped) as columnas
 from pg_class c
 where c.relnamespace = 'public'::regnamespace
-  and c.relname in ('program_note_edits')
+  and c.relname in ('program_note_edits', 'coach_exercise_cues')
 order by 1;
 
 -- ---------------------------------------------------------------------
 -- ROLLBACK (borra SOLO las tablas nuevas y su historial; las notas ya
 -- agregadas a los ejercicios quedan como están)
+-- drop table if exists public.coach_exercise_cues;
 -- drop table if exists public.program_note_edits;
 -- ---------------------------------------------------------------------
